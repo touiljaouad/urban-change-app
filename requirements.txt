@@ -8,3 +8,4 @@ Pillow
 matplotlib
 fpdf2
 piexif
+earthengine-api
