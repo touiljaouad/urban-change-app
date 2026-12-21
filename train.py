@@ -122,15 +122,21 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None, scaler=None):
 
 
 def evaluate_test(model, splits, device, workers):
+    """Scores on the test cities (never seen in training): all together, then city by city."""
     if not splits["test"]:
         print("No test tiles.")
         return None
     model.load_state_dict(torch.load(config.CHECKPOINT, map_location=device))
-    loader = DataLoader(TileDataset(splits["test"]), batch_size=config.BATCH_SIZE, num_workers=workers)
-    _, s = run_epoch(model, loader, CombinedLoss(), device)
-    print("Test (" + ", ".join(sorted({p.split(os.sep)[-2] for p in splits["test"]})) + "): "
-          + "  ".join(f"{k}={v:.3f}" for k, v in s.items()))
-    return s
+    groups = {"all test cities": splits["test"]}
+    for path in splits["test"]:
+        groups.setdefault(path.split(os.sep)[-2], []).append(path)
+    results = {}
+    for name, paths in groups.items():
+        loader = DataLoader(TileDataset(paths), batch_size=config.BATCH_SIZE, num_workers=workers)
+        _, s = run_epoch(model, loader, CombinedLoss(), device)
+        results[name] = s
+        print(f"Test {name:16s} ({len(paths):3d} tile-years): " + "  ".join(f"{k}={v:.3f}" for k, v in s.items()))
+    return results
 
 
 def main():

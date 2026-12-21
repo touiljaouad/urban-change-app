@@ -89,7 +89,7 @@ def main():
     jobs = []
     for city in a.cities:
         info = config.CITIES[city]
-        tiles = tile_centres(*info["center"], config.GRID_RADIUS_KM, config.GRID_STEP_KM)
+        tiles = tile_centres(*info["center"], info.get("radius_km", config.GRID_RADIUS_KM), config.GRID_STEP_KM)
         tiles = tiles[: a.limit] if a.limit else tiles
         for tile, lat, lon in tiles:
             for year in a.years:

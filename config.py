@@ -16,18 +16,21 @@ SEASON = (6, 9)                    # months used for the composite: June to Sept
 CLEAR_THRESHOLD = 0.6              # Cloud Score+: minimum "clear" score to keep a pixel
 
 # --- Training dataset ------------------------------------------------------
-# City centre (lat, lon) and which split the city belongs to.
+# City centre (lat, lon), which split the city belongs to, and optional radius (km).
 # Splitting by city means the test score measures cities the model never saw.
+# Study cities: Casablanca and Berrechid are kept out of training (test split),
+# so the results shown for them are an honest measure of the model.
 CITIES = {
-    "casablanca": {"center": (33.5731, -7.5898), "split": "train"},
     "marrakech":  {"center": (31.6295, -7.9811), "split": "train"},
     "fes":        {"center": (34.0331, -5.0003), "split": "train"},
     "agadir":     {"center": (30.4278, -9.5981), "split": "train"},
+    "tanger":     {"center": (35.7595, -5.8340), "split": "train"},
     "rabat_sale": {"center": (34.0209, -6.8416), "split": "val"},
-    "tanger":     {"center": (35.7595, -5.8340), "split": "test"},
+    "casablanca": {"center": (33.5731, -7.5898), "split": "test"},
+    "berrechid":  {"center": (33.2655, -7.5875), "split": "test", "radius_km": 6},
 }
 YEARS = [2018, 2021, 2024]         # one image + mask per tile per year
-GRID_RADIUS_KM = 12                # tiles are taken on a grid within this distance of the centre
+GRID_RADIUS_KM = 12                # default: tiles on a grid within this distance of the centre
 GRID_STEP_KM = 2.56                # one tile width, so tiles do not overlap
 DATA_DIR = "data/tiles"            # one .npz file per tile and year
 MANIFEST = "data/manifest.csv"
