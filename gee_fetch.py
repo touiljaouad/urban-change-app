@@ -8,7 +8,7 @@ Because the grid is fixed at 10 m per pixel, every pixel covers exactly 100 m2,
 so the areas computed by the app are real.
 
 Quick test from the command line:
-    python gee_fetch.py --project YOUR_GCP_PROJECT --lat 33.5564 --lon -7.4856 --year 2018
+    python gee_fetch.py --lat 33.5564 --lon -7.4856 --year 2018
 """
 import argparse
 import os
@@ -20,20 +20,14 @@ S2_COLLECTION = "COPERNICUS/S2_SR_HARMONIZED"
 CLOUD_SCORE_COLLECTION = "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED"
 DYNAMIC_WORLD_COLLECTION = "GOOGLE/DYNAMICWORLD/V1"
 
-TILE_PX = 256           # tile width and height in pixels (same as the model input)
-SCALE_M = 10            # metres per pixel (Sentinel-2 RGB resolution)
-RGB_MAX = 3000          # Sentinel-2 reflectance mapped to 255 (same for training and app)
-SEASON = (6, 9)         # June to September: same months every year, few clouds in Morocco
-CLEAR_THRESHOLD = 0.6   # Cloud Score+: keep pixels at least 60 % "clear"
+from config import CLEAR_THRESHOLD, EE_PROJECT, RGB_MAX, SCALE_M, SEASON, TILE_PX
+
 DW_BUILT_CLASS = 6      # Dynamic World class index for "built"
 
 
 def init(project=None):
-    """Connect to Earth Engine. The project id comes from the argument or EE_PROJECT."""
-    project = project or os.environ.get("EE_PROJECT")
-    if not project:
-        raise ValueError("Earth Engine project id missing: pass project= or set EE_PROJECT.")
-    ee.Initialize(project=project)
+    """Connect to Earth Engine: argument, then $EE_PROJECT, then config.EE_PROJECT."""
+    ee.Initialize(project=project or os.environ.get("EE_PROJECT") or EE_PROJECT)
 
 
 def _utm_epsg(lat, lon):
@@ -125,7 +119,7 @@ def _main():
     from PIL import Image
 
     p = argparse.ArgumentParser(description="Download one Sentinel-2 tile and its built-up mask.")
-    p.add_argument("--project", help="Google Cloud project id (or set EE_PROJECT)")
+    p.add_argument("--project", help="Google Cloud project id (default: config.EE_PROJECT)")
     p.add_argument("--lat", type=float, required=True)
     p.add_argument("--lon", type=float, required=True)
     p.add_argument("--year", type=int, required=True)
