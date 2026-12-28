@@ -1,8 +1,13 @@
---extra-index-url https://download.pytorch.org/whl/cpu
+# GPU machine (JupyterLab L40S): keep the CUDA build of PyTorch already installed there.
+# Laptop without GPU: install the CPU build first, e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 torch
 torchvision
 streamlit
 numpy
+pandas
+scipy
+scikit-learn
 opencv-python-headless
 Pillow
 matplotlib
