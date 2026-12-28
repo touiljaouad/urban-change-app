@@ -1,0 +1,43 @@
+GPU: NVIDIA L40S | bf16: True
+{'train': 341, 'val': 66, 'test': 88} tile-years loaded on GPU in 6s, 0.55 GB
+features (11): ['B2', 'B3', 'B4', 'B8', 'B11', 'B12', 'NDVI', 'NDBI', 'MNDWI', 'VV', 'VH']
+built share in train: 11.8 % -> pos_weight 2.73
+U-Net base=16: 839,954 parameters
+epoch   1/80  train loss 0.6467 | val loss 0.6723 IoU 0.314 F1 0.478  (31.4s)  <- best
+epoch   2/80  train loss 0.5437 | val loss 0.6220 IoU 0.375 F1 0.545  (2.2s)  <- best
+epoch   3/80  train loss 0.4677 | val loss 0.5064 IoU 0.562 F1 0.720  (2.2s)  <- best
+epoch   4/80  train loss 0.3419 | val loss 0.3943 IoU 0.614 F1 0.761  (2.2s)  <- best
+epoch   5/80  train loss 0.2299 | val loss 0.2781 IoU 0.584 F1 0.738  (2.2s)
+epoch   6/80  train loss 0.1579 | val loss 0.2304 IoU 0.627 F1 0.771  (2.2s)  <- best
+epoch   7/80  train loss 0.1425 | val loss 0.2398 IoU 0.548 F1 0.708  (2.2s)
+epoch   8/80  train loss 0.1168 | val loss 0.2006 IoU 0.632 F1 0.774  (2.2s)  <- best
+epoch   9/80  train loss 0.1100 | val loss 0.2618 IoU 0.549 F1 0.709  (2.2s)
+epoch  10/80  train loss 0.0956 | val loss 0.1863 IoU 0.676 F1 0.807  (2.2s)  <- best
+epoch  11/80  train loss 0.0873 | val loss 0.4060 IoU 0.426 F1 0.598  (2.2s)
+epoch  12/80  train loss 0.0878 | val loss 0.1921 IoU 0.627 F1 0.771  (2.2s)
+epoch  13/80  train loss 0.0891 | val loss 0.1771 IoU 0.672 F1 0.804  (2.2s)
+epoch  14/80  train loss 0.0814 | val loss 0.1663 IoU 0.679 F1 0.809  (2.2s)  <- best
+epoch  15/80  train loss 0.0744 | val loss 0.1796 IoU 0.645 F1 0.785  (2.2s)
+epoch  16/80  train loss 0.0722 | val loss 0.1966 IoU 0.618 F1 0.764  (2.2s)
+epoch  17/80  train loss 0.0702 | val loss 0.1913 IoU 0.654 F1 0.791  (2.2s)
+epoch  18/80  train loss 0.0655 | val loss 0.1770 IoU 0.662 F1 0.797  (2.2s)
+epoch  19/80  train loss 0.0692 | val loss 0.1678 IoU 0.666 F1 0.800  (2.2s)
+epoch  20/80  train loss 0.0607 | val loss 0.1746 IoU 0.670 F1 0.802  (2.2s)
+epoch  21/80  train loss 0.0621 | val loss 0.1804 IoU 0.645 F1 0.784  (2.2s)
+epoch  22/80  train loss 0.0568 | val loss 0.1751 IoU 0.659 F1 0.795  (2.2s)
+epoch  23/80  train loss 0.0587 | val loss 0.1795 IoU 0.662 F1 0.796  (2.2s)
+epoch  24/80  train loss 0.0548 | val loss 0.1924 IoU 0.634 F1 0.776  (2.2s)
+epoch  25/80  train loss 0.0569 | val loss 0.2222 IoU 0.597 F1 0.748  (2.2s)
+epoch  26/80  train loss 0.0521 | val loss 0.2535 IoU 0.604 F1 0.753  (2.2s)
+epoch  27/80  train loss 0.0511 | val loss 0.1815 IoU 0.653 F1 0.790  (2.2s)
+epoch  28/80  train loss 0.0516 | val loss 0.1876 IoU 0.661 F1 0.796  (2.2s)
+epoch  29/80  train loss 0.0474 | val loss 0.1928 IoU 0.646 F1 0.785  (2.2s)
+epoch  30/80  train loss 0.0464 | val loss 0.1967 IoU 0.659 F1 0.794  (2.2s)
+epoch  31/80  train loss 0.0467 | val loss 0.1813 IoU 0.658 F1 0.794  (2.2s)
+epoch  32/80  train loss 0.0445 | val loss 0.2175 IoU 0.620 F1 0.766  (2.2s)
+epoch  33/80  train loss 0.0491 | val loss 0.2083 IoU 0.636 F1 0.778  (2.2s)
+epoch  34/80  train loss 0.0444 | val loss 0.2011 IoU 0.641 F1 0.781  (2.2s)
+Early stop: no better validation IoU for 20 epochs.
+Best epoch 14: val IoU 0.679; tuned threshold 0.75 (val F1 0.813)
+Test: iou=0.747  precision=0.882  recall=0.829  f1=0.855  accuracy=0.975  area_error=-0.060
+Model saved: models/urban_lite.pt (3.4 MB)
